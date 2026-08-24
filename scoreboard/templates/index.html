@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlackBox Range — Scoreboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">BLACKBOX<span class="brand-accent">//</span>SCOREBOARD</h1>
+    <p class="subtitle">CTF flag capture tracker — solo lab</p>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="flash flash-{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <section class="progress-block">
+      <div class="progress-head">
+        <span class="count">{{ captured }} / {{ total }} flags captured</span>
+        <span class="percent">{{ percent }}%</span>
+      </div>
+      <div class="progress-bar" role="progressbar"
+           aria-valuenow="{{ captured }}" aria-valuemin="0" aria-valuemax="{{ total }}">
+        <div class="progress-fill" style="width: {{ percent }}%"></div>
+      </div>
+    </section>
+
+    <section class="submit-block">
+      <form action="{{ url_for('submit') }}" method="post" class="submit-form">
+        <input type="text" name="flag" placeholder="Paste a flag, e.g. BLACKBOX{...}"
+               autocomplete="off" autofocus>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </section>
+
+    <section class="table-block">
+      <table class="scoreboard">
+        <thead>
+          <tr>
+            <th>Flag ID</th>
+            <th>Stage</th>
+            <th>Status</th>
+            <th>Solved (UTC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr class="{{ 'row-solved' if row.status == 'solved' else 'row-unsolved' }}">
+              <td class="mono">{{ row.id }}</td>
+              <td>{{ row.stage }}</td>
+              <td>
+                <span class="badge badge-{{ row.status }}">{{ row.status }}</span>
+              </td>
+              <td class="mono ts">{{ row.solved_at or '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="reset-block">
+      <form action="{{ url_for('reset') }}" method="post" class="reset-form"
+            onsubmit="return confirm('Clear the entire scoreboard?');">
+        <label for="confirm">Type <span class="mono danger">RESET</span> to clear all progress:</label>
+        <div class="reset-controls">
+          <input type="text" id="confirm" name="confirm" placeholder="RESET" autocomplete="off">
+          <button type="submit" class="btn btn-danger">Reset scoreboard</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>BlackBox Range · localhost-only lab tooling</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Employee Login</h1>
+<div class="panel panel-narrow">
+{% if err %}<p class="err">{{ err }}</p>{% endif %}
+<form method="post" class="form-stack">
+  <input name="username" placeholder="username">
+  <input name="password" type="password" placeholder="password">
+  <button>Sign in</button>
+</form>
+{% if q %}<pre class="dbg">query: {{ q }}</pre>{% endif %}
+</div>{% endblock %}

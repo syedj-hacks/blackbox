@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h1>Upload</h1>
+<div class="panel">
+{% if msg %}<p class="result-note">{{ msg }}</p>{% endif %}
+<form method="post" enctype="multipart/form-data" class="form-row">
+<input type="file" name="file"><button>Upload</button></form></div>{% endblock %}

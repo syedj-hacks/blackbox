@@ -1,0 +1,8 @@
+.env
+web/uploads/*
+!web/uploads/.gitkeep
+__pycache__/
+*.pyc
+
+# scoreboard local-dev sqlite (prod uses the named volume)
+scoreboard/data/

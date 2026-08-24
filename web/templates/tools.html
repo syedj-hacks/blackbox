@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Network Tools (admin)</h1>
+<div class="panel">
+<form method="post" class="form-row"><input name="host" value="{{host}}" placeholder="host to ping">
+<button>Ping</button></form></div><pre class="out">{{ out }}</pre>{% endblock %}

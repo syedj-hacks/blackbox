@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>URL Preview</h1>
+<div class="panel">
+<form method="get" class="form-row"><input name="url" value="{{ url }}" placeholder="https://...">
+<button>Preview</button></form></div><pre class="out">{{ body }}</pre>{% endblock %}

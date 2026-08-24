@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Welcome, {{ user }}</h1>
+<div class="panel">
+<p>Role: <span class="tag">{{ role }}</span></p>
+{% if role == 'admin' %}<p><a class="btn" href="/tools">Network Tools</a> · admin panel unlocked.</p>{% endif %}
+</div>
+{% endblock %}

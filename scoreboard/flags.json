@@ -1,0 +1,84 @@
+{
+  "flags": [
+    {
+      "id": "FLAG-01",
+      "stage": "OSINT — view-source / HTML comment",
+      "sha256": "120b37aa997812b1c50805b5bdb00f26733ed2f61f84d4e516fdd0a0ef0caf19"
+    },
+    {
+      "id": "FLAG-02",
+      "stage": "Recon — Apache banner (legacy :8081)",
+      "sha256": "f2639e64509be875a59f8f712667ec519db4dc8c19f34d96edb1635a5ab63b0e"
+    },
+    {
+      "id": "FLAG-03",
+      "stage": "Enum — robots.txt / app.py.bak",
+      "sha256": "1f9309fe0878a776a9b64fad8d849ca7efc5edc94b1f80d21925ef4e7417994c"
+    },
+    {
+      "id": "FLAG-04",
+      "stage": "SQL Injection — UNION dump",
+      "sha256": "bfc2dc7451d4b29dea8231d95dd1df0390f4e8f222d03d8bea9c5520d90f3d88"
+    },
+    {
+      "id": "FLAG-05",
+      "stage": "XSS — Reflected",
+      "sha256": "fe72cdd279d31ac655c115a840873cf7a41648ec641f7b3bf0a3c540a4c1d193"
+    },
+    {
+      "id": "FLAG-06",
+      "stage": "XSS — Stored",
+      "sha256": "700cb813228d18e8cf3ac99e795f13908db39c2e8508cdf07650a14123939ad0"
+    },
+    {
+      "id": "FLAG-07",
+      "stage": "IDOR — read admin profile",
+      "sha256": "acdef9316ca758de3ead72c5e72866bcde69ece09cb2d2ecec9646ac6afdd6ae"
+    },
+    {
+      "id": "FLAG-08",
+      "stage": "SSRF — pull legacy banner (== FLAG-02)",
+      "sha256": "f2639e64509be875a59f8f712667ec519db4dc8c19f34d96edb1635a5ab63b0e"
+    },
+    {
+      "id": "FLAG-09",
+      "stage": "Command Injection",
+      "sha256": "cdea20da4d7d2ff68212bb36c58763a3fa24faceef0c48ee0a90b2cda44d1708"
+    },
+    {
+      "id": "FLAG-10",
+      "stage": "LFI — path traversal",
+      "sha256": "e77a52965ce700993a4100ed057e20d731f94d791a5422ae643c825b4b92718e"
+    },
+    {
+      "id": "FLAG-11",
+      "stage": "Unrestricted Upload → RCE",
+      "sha256": "6e0a1566266328ef303a4a1c39d1d8830d0afc3faf74c987fa8060316f3fcfc6"
+    },
+    {
+      "id": "FLAG-12",
+      "stage": "Credential Cracking — john/hashcat",
+      "sha256": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f"
+    },
+    {
+      "id": "FLAG-13",
+      "stage": "Lateral Movement — SSH cred reuse",
+      "sha256": "74680ee6cf455c7a8fc8949efe5cde0a0788a39f91103cfec49295189faa0d2f"
+    },
+    {
+      "id": "FLAG-14",
+      "stage": "Privilege Escalation — sudo GTFOBins",
+      "sha256": "761b9509b278829a03741243841e3a6db7c6777b3ade068cc773a6c3d7d7960f"
+    },
+    {
+      "id": "FLAG-15",
+      "stage": "Loot — crown jewels exfil",
+      "sha256": "4b9c3290ce5d956577b37e5015af430c7d07e91b158e22afa4a0125d79601219"
+    },
+    {
+      "id": "CVE-BONUS",
+      "stage": "CVE-2021-41773 — Apache path traversal RCE",
+      "sha256": "bbdc296f0ec6a8375b782d55d5e4f965363522da31fb4164b4e0597283df59da"
+    }
+  ]
+}

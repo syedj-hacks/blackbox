@@ -1,0 +1,79 @@
+# BlackBox Range — isolated lab network.
+# Bind everything to 127.0.0.1 ONLY. Never expose this to a public IP.
+services:
+
+  # --- STAGE 1-4,7: public-facing web app + database ---
+  web:
+    build: ./web
+    container_name: blackbox-web
+    ports:
+      - "127.0.0.1:8080:5000"        # http://localhost:8080  -> your main target
+    environment:
+      DB_HOST: db
+      DB_USER: webapp
+      DB_PASS: webapp_p4ss
+      DB_NAME: blackbox
+    depends_on:
+      - db
+    networks:
+      corp:
+        ipv4_address: 172.30.0.10
+
+  db:
+    image: mysql:5.7                 # old on purpose: nmap -sV / Aegis will flag the version
+    container_name: blackbox-db
+    ports:
+      - "127.0.0.1:3306:3306"        # exposed so nmap/Aegis see 3306; sqlmap can hit it too
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: blackbox
+      MYSQL_USER: webapp
+      MYSQL_PASSWORD: webapp_p4ss
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      corp:
+        ipv4_address: 172.30.0.11
+
+  # --- STAGE 1-3 + Metasploit target: known-CVE service ---
+  legacy:
+    build: ./legacy
+    container_name: blackbox-legacy
+    ports:
+      - "127.0.0.1:8091:80"          # Apache 2.4.49 - CVE-2021-41773 (remapped from 8081; 8081 in use)
+    networks:
+      corp:
+        ipv4_address: 172.30.0.20
+
+  # --- STAGE 5-7: internal box (lateral movement, privesc, crown jewels) ---
+  # Not published to the host: only reachable AFTER you get a foothold and pivot.
+  internal:
+    build: ./internal
+    container_name: blackbox-internal
+    expose:
+      - "22"
+    networks:
+      corp:
+        ipv4_address: 172.30.0.30
+
+  # --- Scoreboard: standalone CTF flag tracker (additive; not part of the target) ---
+  scoreboard:
+    build: ./scoreboard
+    container_name: blackbox-scoreboard
+    ports:
+      - "127.0.0.1:8090:5000"        # http://localhost:8090 -> track your flag captures
+    volumes:
+      - scoreboard-data:/data        # sqlite persists across `docker compose down` (no -v)
+    networks:
+      corp:
+        ipv4_address: 172.30.0.40
+
+networks:
+  corp:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  scoreboard-data:

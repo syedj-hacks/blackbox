@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Our Team</h1>
+<!-- FLAG-01: BLACKBOX{osint_starts_with_view_source} -->
+<!-- usernames follow first-initial+lastname; the SysAdmin still uses the old scheme -->
+<p class="lead">The people keeping BlackBox Corp secure.</p>
+<div class="panel">
+<table><tr><th>Name</th><th>Role</th><th>Email</th></tr>
+{% for n,r,e in people %}<tr><td>{{n}}</td><td>{{r}}</td><td>{{e}}</td></tr>{% endfor %}
+</table>
+</div>{% endblock %}

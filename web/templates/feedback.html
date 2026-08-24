@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>Customer Feedback</h1>
+<div class="panel">
+<form method="post" class="form-row"><input name="msg" placeholder="leave a note"><button>Post</button></form>
+<ul class="list">{% for n in notes %}<li>{{ n.body | safe }}</li>{% endfor %}</ul></div>{% endblock %}
